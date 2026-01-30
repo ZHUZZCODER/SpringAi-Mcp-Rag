@@ -1,0 +1,74 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-mcp-client
+  ai:
+    # spring-ai集成mcp
+    mcp:
+      client:
+        # 连接本地 MCP filesystem 服务（默认端口通常是 8080，需和服务启动端口一致）
+        enabled: true
+        version: 1.0.0
+        request-timeout: 30s
+        name: spring-ai-mcp-client
+        type: ASYNC
+        sse:
+          connections:
+            server1:
+              url: https://mcp.amap.com
+              sse-endpoint: /sse?key=${AMAP_KEY}
+            # 自己第一个mcp服务
+            server2:
+              url: http://localhost:9060
+              sse-endpoint: /sse
+        stdio:
+          servers-configuration: classpath:mcp-server.json
+
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      base-url: ${OPENAI_BASE_URL}
+      # 指定聊天模型名称
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL}
+    #    deepseek:
+    #      api-key: ${OPENAI_API_KEY}
+    #      base-url: ${OPENAI_BASE_URL}
+    #      chat:
+    #        options:
+    #          model: ${OPENAI_CHAT_MODEL}
+
+    # vectorstore 配置
+    vectorstore:
+      redis:
+        initialize-schema: true # 是否初始化所需的模型
+        index-name: lee-vectorstore # 用于存储向量的索引名称
+        prefix: "embedding:" # Redis键的前缀
+
+  # redis-stack配置
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 9379
+      password: 123456
+#  profiles:
+#    active: test
+
+logging:
+  level:
+    root: info
+    org.springframework.ai.tool: TRACE
+    i.m.client: TRACE
+    org.springframework.ai.chat: TRACE
+
+website:
+  domain: http://127.0.0.1:8080/
+
+# searXNG的url配置
+internet:
+  websearch:
+    searxng:
+      url: http://127.0.0.1:6688/search
+      counts: 25

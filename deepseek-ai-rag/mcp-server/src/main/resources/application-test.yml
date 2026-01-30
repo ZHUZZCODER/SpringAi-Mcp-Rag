@@ -1,0 +1,14 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: spring-ai-mcp-client
+
+website:
+  domain: http://127.0.0.1:8081/
+
+logging:
+  level:
+    root: info
+

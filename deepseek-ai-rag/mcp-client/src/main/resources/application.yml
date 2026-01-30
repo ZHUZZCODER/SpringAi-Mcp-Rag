@@ -1,0 +1,32 @@
+server:
+  port: 8080
+spring:
+  ai:
+    deepseek:
+      base-url: https://api.deepseek.com
+      api-key:
+      chat:
+        options:
+          model: deepseek-chat
+    mcp:
+      client:
+        enabled: true
+        version: 1.0.0
+        request-timeout: 30s
+        name: spring-ai-mcp-client
+        type: ASYNC
+        sse:
+          connections:
+            # 自己第一个mcp服务
+            server1:
+              url: http://localhost:9060
+              sse-endpoint: /sse
+        stdio:
+          servers-configuration: classpath:mcp-server.json
+
+website:
+  domain: http://127.0.0.1:8080/
+
+logging:
+  level:
+    root: info
